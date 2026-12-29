@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBT Fee Payment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#f3f6fc;color:#172033}
+main{max-width:480px;margin:24px auto}.card{background:#fff;padding:22px;margin:14px 0;border-radius:16px;box-shadow:0 5px 22px #14285014}
+h1{margin:0 0 8px;font-size:26px}label{display:block;margin:14px 0 6px;font-weight:bold}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
+button,.pay{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:9px;background:#174ea6;color:white;text-align:center;text-decoration:none;font-size:16px;font-weight:bold;cursor:pointer}
+.secondary{background:#e9effb;color:#174ea6}.qr{display:block;width:100%;max-width:320px;height:auto;margin:16px auto}
+.amount{text-align:center;font-size:32px;font-weight:800;margin:16px}.notice{padding:12px;border-radius:9px;background:#fff5dc;color:#704d00}
+.status{padding:12px;border-radius:9px;background:#eef4ff;color:#174ea6;overflow-wrap:anywhere}
+.small{color:#667085;font-size:12px;line-height:1.5}.hidden{display:none}.recipient{text-align:center;line-height:1.7}
+</style>
+</head>
+<body><main>
+<section class="card"><h1>CBT Fee Payment</h1><p>Student fee payment information</p>
+<div class="notice">Pay only if the college has officially authorised this account to collect CBT fees. Confirm the recipient name and UPI ID in your payment app before paying.</div></section>
+<section class="card" id="loginPanel"><h2>Student Login</h2>
+<label for="studentId">Student ID / Hall Ticket Number</label><input id="studentId" autocomplete="username" placeholder="Enter your student ID">
+<label for="studentName">Student Name</label><input id="studentName" autocomplete="name" placeholder="Enter your full name">
+<label for="sitePassword">Website Password</label><input id="sitePassword" type="password" autocomplete="current-password" placeholder="Enter website password">
+<button type="button" id="continueBtn">Continue</button>
+<p class="small">Demo login only: this static website does not verify student accounts or store passwords. Do not enter your college portal password here. Secure server-side login is required for real student access.</p></section>
+<section class="card hidden" id="paymentPanel"><h2>Payment Details</h2><p id="studentInfo"></p>
+<div class="amount">₹9,000</div>
+<div class="recipient">Payee name: <strong>Charan Beerla</strong><br>UPI ID: <strong>charanbeerla@okaxis</strong></div>
+<img class="qr" src="upi-qr.jpg" alt="UPI QR code supplied for Charan Beerla">
+<a class="pay" href="upi://pay?pa=charanbeerla%40okaxis&amp;pn=Charan%20Beerla&amp;am=9000&amp;cu=INR&amp;tn=CBT%20Fee">Open UPI app to pay ₹9,000</a>
+<label for="reference">UPI transaction reference / UTR</label><input id="reference" inputmode="numeric" placeholder="Enter reference after paying">
+<button type="button" class="secondary" id="submitReference">Submit payment reference</button>
+<p class="status" id="paymentStatus" aria-live="polite">Payment status: Not verified.</p>
+<p class="small">A submitted reference does not prove payment. Verify the actual credit in the recipient bank/UPI account. This demo cannot automatically confirm payments or issue an official receipt.</p>
+<button type="button" class="secondary" id="logoutBtn">Log out</button></section>
+<p class="small">Static demonstration page only. It is not an official college payment portal unless formally approved and securely integrated by the college.</p>
+</main>
+<script>
+const loginPanel=document.getElementById("loginPanel"),paymentPanel=document.getElementById("paymentPanel");
+document.getElementById("continueBtn").addEventListener("click",()=>{
+ const id=document.getElementById("studentId").value.trim(),name=document.getElementById("studentName").value.trim(),password=document.getElementById("sitePassword").value;
+ if(!id||!name||!password){alert("Please enter your student ID, name and website password.");return;}
+ document.getElementById("studentInfo").textContent="Student: "+name+" | Student ID: "+id;
+ loginPanel.classList.add("hidden");paymentPanel.classList.remove("hidden");
+});
+document.getElementById("submitReference").addEventListener("click",()=>{
+ const ref=document.getElementById("reference").value.trim();if(!ref){alert("Please enter the UPI transaction reference.");return;}
+ document.getElementById("paymentStatus").textContent="Reference received: "+ref+". Status: Pending recipient verification. Payment is NOT confirmed.";
+});
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+ paymentPanel.classList.add("hidden");loginPanel.classList.remove("hidden");
+ ["studentId","studentName","sitePassword","reference"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("paymentStatus").textContent="Payment status: Not verified.";
+});
+</script></body></html>
